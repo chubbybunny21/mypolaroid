@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaroid Maker - Transform Your Photos</title>
+    <meta name="description"
+        content="Turn your photos into classic polaroids with custom handwritten captions instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:wght@300;400;500;600&family=Permanent+Marker&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <main class="container">
+        <header>
+            <h1>Polaroid Maker</h1>
+            <p>Transform your digital memories into classic vintage polaroids.</p>
+        </header>
+
+        <div class="glass-panel workspace">
+
+            <div class="preview-section">
+                <div class="canvas-wrapper">
+                    <!-- The canvas will be drawn here -->
+                    <canvas id="polaroid-canvas"></canvas>
+                </div>
+            </div>
+
+            <div class="controls-section">
+
+                <div class="control-group">
+                    <label for="image-upload" class="upload-btn">
+                        <span>Upload Photo</span>
+                        <input type="file" id="image-upload" accept="image/*">
+                    </label>
+                    <p class="file-name" id="file-name-display">No file selected</p>
+                </div>
+
+                <div class="control-group">
+                    <label for="caption-input">Caption</label>
+                    <input type="text" id="caption-input" placeholder="My awesome memory..." maxlength="40">
+                </div>
+
+                <div class="control-group">
+                    <label for="font-select">Font Style</label>
+                    <select id="font-select">
+                        <option value="Caveat">Caveat (Default)</option>
+                        <option value="Shadows Into Light">Shadows Into Light</option>
+                        <option value="Permanent Marker">Permanent Marker</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="date-input">Date (Optional)</label>
+                    <input type="date" id="date-input">
+                </div>
+                
+                <div class="control-group">
+                    <label for="zoom-slider">Zoom Image</label>
+                    <input type="range" id="zoom-slider" min="1" max="3" step="0.01" value="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Filter</label>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="none">Normal</button>
+                        <button class="filter-btn" data-filter="grayscale">B&W</button>
+                        <button class="filter-btn" data-filter="sepia">Vintage</button>
+                    </div>
+                </div>
+
+                <div class="action-group">
+                    <button id="download-btn" class="primary-btn" disabled>Download Polaroid</button>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <p>Crafted with ♥️ for memory keepers.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
